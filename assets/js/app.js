@@ -9,6 +9,7 @@
 
   let wantsMotion = !motionQuery.matches && !(connection && connection.saveData);
   let heroInView = true;
+  let heroAllowedToLoad = false;
 
   function loadPoster(video) {
     if (video && video.dataset.poster && !video.hasAttribute('poster')) {
@@ -32,7 +33,7 @@
 
   function updateHeroPlayback() {
     if (!heroVideo) return;
-    const shouldPlay = wantsMotion && heroInView && !document.hidden;
+    const shouldPlay = heroAllowedToLoad && wantsMotion && heroInView && !document.hidden;
     if (shouldPlay) {
       if (!heroVideo.getAttribute('src') && heroVideo.dataset.src) {
         heroVideo.src = heroVideo.dataset.src;
@@ -48,10 +49,12 @@
     if (heroPause) {
       heroPause.hidden = false;
       heroPause.addEventListener('click', () => {
+        heroAllowedToLoad = true;
         wantsMotion = heroVideo.paused;
         updateHeroPlayback();
       });
     }
+    heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-ready'));
     heroVideo.addEventListener('play', syncHeroButton);
     heroVideo.addEventListener('pause', syncHeroButton);
     motionQuery.addEventListener('change', () => {
@@ -70,10 +73,27 @@
     }, { threshold: 0.05 }).observe(hero);
     document.addEventListener('visibilitychange', updateHeroPlayback);
     window.addEventListener('mobilerua:langchange', syncHeroButton);
-    updateHeroPlayback();
+    syncHeroButton();
+
+    const scheduleHeroLoad = () => {
+      const startHero = () => {
+        heroAllowedToLoad = true;
+        updateHeroPlayback();
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(startHero, { timeout: 800 });
+      } else {
+        setTimeout(startHero, 300);
+      }
+    };
+    if (document.readyState === 'complete') {
+      scheduleHeroLoad();
+    } else {
+      window.addEventListener('load', scheduleHeroLoad, { once: true });
+    }
   }
 
-  // Scroll progress bar
+  // Scroll progress bar (compositor-only transform)
   const progressBar = document.querySelector('.scroll-progress');
   let scrollTicking = false;
   if (progressBar) {
@@ -82,7 +102,8 @@
       scrollTicking = true;
       requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        progressBar.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
         scrollTicking = false;
       });
     }, { passive: true });
@@ -155,18 +176,14 @@
     });
   });
 
-  // Lazy load inline videos & enforce single active playback
-  const inlineVideos = document.querySelectorAll('.inline-video[data-src]');
+  // Pause off-screen inline videos without eager preloading on scroll
+  const inlineVideos = document.querySelectorAll('.inline-video');
   if (inlineVideos.length) {
     const videoLoader = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         const video = entry.target;
         if (entry.isIntersecting) {
           loadPoster(video);
-          if (!video.getAttribute('src')) {
-            video.src = video.dataset.src;
-            video.load();
-          }
         } else {
           video.pause();
         }

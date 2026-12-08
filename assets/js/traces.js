@@ -29,6 +29,7 @@
   let visibleList = [];
   let viewerIndex = -1;
   let viewerSpeed = 2;
+  let stopActivePreview = () => {};
 
   const $ = id => document.getElementById(id);
   const lang = () => (window.getMobileRUALang ? window.getMobileRUALang() : 'en');
@@ -188,6 +189,7 @@
   }
 
   function renderMain() {
+    stopActivePreview();
     const data = TRACES[bench];
     const sum = data.summary;
     const isRab = bench === 'robotagentbench';
@@ -242,7 +244,7 @@
           : Math.min(100, (ep.score || 0) * 100);
         return `<button type="button" class="trace-tile${isRab ? ' is-rab' : ''}" data-vis-idx="${i}" aria-label="${esc(ep.id)} ${esc(ep.display_name)}">
           <div class="media">
-            <img loading="lazy" decoding="async" src="${esc(ep.poster)}" alt="">
+            <img loading="lazy" decoding="async" width="${isRab ? 640 : 480}" height="${isRab ? 400 : 480}" src="${esc(ep.poster)}" alt="">
             <span class="tid">${esc(ep.id)}</span>
             <span class="q ${bandClass(ep)}">${esc(scoreBadge(ep))}</span>
             <span class="bar" style="width:${pctWidth.toFixed(1)}%"></span>
@@ -283,16 +285,47 @@
     const grid = $('trace-grid');
     if (!grid) return;
 
+    let activePreviewTile = null;
+    let hoverTimer = null;
+    let lastScrollAt = 0;
+
+    const clearHoverTimer = () => {
+      if (hoverTimer !== null) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+    };
+
+    const stopPreview = tile => {
+      if (!tile) return;
+      if (tile === activePreviewTile) activePreviewTile = null;
+      const v = tile.querySelector('video');
+      if (v) {
+        v.pause();
+        v.removeAttribute('src');
+        v.load();
+        v.remove();
+        tile.classList.remove('playing');
+      }
+    };
+
+    stopActivePreview = () => {
+      clearHoverTimer();
+      if (activePreviewTile) stopPreview(activePreviewTile);
+    };
+
     const startPreview = tile => {
-      if (!tile || tile.querySelector('video')) return;
+      if (!tile || !tile.isConnected || tile.querySelector('video')) return;
+      if (activePreviewTile && activePreviewTile !== tile) stopPreview(activePreviewTile);
       const ep = visibleList[Number(tile.dataset.visIdx)];
       if (!ep) return;
+      activePreviewTile = tile;
       const v = document.createElement('video');
       Object.assign(v, {
         muted: true,
         loop: true,
         playsInline: true,
-        preload: 'auto',
+        preload: 'metadata',
         src: MEDIA_BASE + ep.preview,
       });
       v.addEventListener('playing', () => tile.classList.add('playing'));
@@ -301,26 +334,39 @@
       v.play().catch(() => {});
     };
 
-    const stopPreview = tile => {
-      const v = tile && tile.querySelector('video');
-      if (v) {
-        v.pause();
-        v.removeAttribute('src');
-        v.remove();
-        tile.classList.remove('playing');
-      }
+    const schedulePreview = tile => {
+      if (!tile || tile === activePreviewTile) return;
+      if (performance.now() - lastScrollAt < 220) return;
+      clearHoverTimer();
+      hoverTimer = setTimeout(() => {
+        hoverTimer = null;
+        startPreview(tile);
+      }, 220);
     };
 
-    grid.addEventListener('mouseover', ev => startPreview(ev.target.closest('.trace-tile')));
+    window.addEventListener('scroll', () => {
+      lastScrollAt = performance.now();
+      clearHoverTimer();
+    }, { passive: true });
+
+    grid.addEventListener('mouseover', ev => schedulePreview(ev.target.closest('.trace-tile')));
     grid.addEventListener('mouseout', ev => {
       const t = ev.target.closest('.trace-tile');
-      if (t && !t.contains(ev.relatedTarget)) stopPreview(t);
+      if (t && !t.contains(ev.relatedTarget)) {
+        clearHoverTimer();
+        stopPreview(t);
+      }
     });
-    grid.addEventListener('focusin', ev => startPreview(ev.target.closest('.trace-tile')));
-    grid.addEventListener('focusout', ev => stopPreview(ev.target.closest('.trace-tile')));
+    grid.addEventListener('focusin', ev => schedulePreview(ev.target.closest('.trace-tile')));
+    grid.addEventListener('focusout', ev => {
+      clearHoverTimer();
+      stopPreview(ev.target.closest('.trace-tile'));
+    });
     grid.addEventListener('click', ev => {
       const t = ev.target.closest('.trace-tile');
       if (!t) return;
+      clearHoverTimer();
+      stopPreview(t);
       const ep = visibleList[Number(t.dataset.visIdx)];
       if (ep) openEpisode(ep);
     });
@@ -337,6 +383,7 @@
   }
 
   function openEpisode(ep) {
+    stopActivePreview();
     const dlg = $('trace-viewer');
     const video = $('tv-video');
     if (!dlg || !video) return;
