@@ -48,12 +48,7 @@
     const sec = $('trajectories');
     const attr = sec && sec.dataset.traceMediaBase;
     if (attr && attr !== 'auto') return attr;
-    const h = location.hostname;
-    const isLocal = !h || h === 'localhost' || h === '127.0.0.1' || h === '::1'
-      || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|22\.)/.test(h);
-    return isLocal
-      ? 'traces/'
-      : 'https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/resolve/main/web_traces/';
+    return 'traces/';
   }
 
   const MEDIA_BASE = resolveMediaBase();

@@ -1,10 +1,8 @@
 name: Deploy static site to GitHub Pages
 
-# Manual-only while the repository stays private so pushes do not trigger failed Pages runs.
-# When ready to publish publicly, add:
-#   push:
-#     branches: [main]
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +28,21 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html .nojekyll assets _site/
+
+      - name: Restore public release trace media
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/restore-release-media.sh _site/traces
+
+      - name: Verify staged site size and required assets
+        run: |
+          du -sh _site _site/assets _site/traces
+          du -sb _site
+          test -f _site/index.html
+          test -f _site/assets/figures/hero.webp
+          test -f _site/assets/videos/mobilerua_demo_1080p.mp4
+          test -f _site/traces/behavior1k/videos/t00.mp4
+          test -f _site/traces/robotagentbench/videos/ep001.mp4
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
