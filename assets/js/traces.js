@@ -241,11 +241,9 @@
         infoHost.textContent = isZh() ? '无匹配回合' : '0 matching rollouts';
       } else {
         const end = start + visibleList.length;
-        const noteEn = isRab ? ' (decision-step keyframes)' : '';
-        const noteZh = isRab ? ' · 决策步观测帧序列' : '';
         infoHost.textContent = isZh()
-          ? `当前展示 ${data.label}${noteZh} 第 ${start + 1}–${end} 条（共筛选出 ${filteredList.length} / ${data.episodes.length} 条 · 悬停预览，点击查看详情）`
-          : `Showing ${data.label}${noteEn} ${start + 1}–${end} of ${filteredList.length} matching rollouts · Hover for 200 kbps timelapse, click to inspect`;
+          ? `当前展示 ${data.label} 第 ${start + 1}–${end} 条（共筛选出 ${filteredList.length} / ${data.episodes.length} 条 · 悬停预览，点击查看详情）`
+          : `Showing ${data.label} ${start + 1}–${end} of ${filteredList.length} matching rollouts · Hover for 200 kbps timelapse, click to inspect`;
       }
     }
 
@@ -254,7 +252,7 @@
     if (grid) {
       grid.innerHTML = visibleList.map((ep, i) => {
         const meta = isRab
-          ? `${ep.dimension} · ${ep.score_raw} · ${ep.frames} frames`
+          ? `${ep.dimension} · ${ep.score_raw} · ${formatDuration(ep.duration_s)}`
           : `${ep.steps.toLocaleString()} steps · ${formatDuration(ep.duration_s)}`;
         const pctWidth = isRab
           ? Math.min(100, ep.score_pct || 0)
@@ -394,7 +392,7 @@
     video.poster = ep.poster;
     video.src = MEDIA_BASE + ep.video;
 
-    const defaultSpeed = isRab ? 1 : (ep.duration_s > 120 ? 4 : 2);
+    const defaultSpeed = isRab ? (ep.duration_s > 60 ? 2 : 1) : (ep.duration_s > 120 ? 4 : 2);
     setSpeed(defaultSpeed);
     video.play().catch(() => {});
 
@@ -405,7 +403,7 @@
       ? [
           [ep.score_raw, `${ep.score_pct.toFixed(1)}% (${ep.success ? 'Success' : 'Score'})`],
           [`${ep.turns}`, isZh() ? '决策轮数' : 'Decision turns'],
-          [`${ep.frames}`, isZh() ? '头部观测帧数' : 'Head-cam frames'],
+          [formatDuration(ep.duration_s), isZh() ? '仿真视频时长' : 'Head-cam duration'],
           [`${ep.steps.toLocaleString()}`, isZh() ? '物理执行步数' : 'Action steps'],
           [ep.termination_reason, isZh() ? '结束原因' : 'Termination'],
         ]
