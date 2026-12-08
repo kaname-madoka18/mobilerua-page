@@ -222,18 +222,6 @@
     if (pageIdx >= totalPages) pageIdx = 0;
     const start = pageIdx * PAGE_SIZE;
     visibleList = filteredList.slice(start, start + PAGE_SIZE);
-    const visibleIds = new Set(visibleList.map(e => e.id));
-
-    const stripHost = $('trace-strip');
-    if (stripHost) {
-      stripHost.innerHTML = data.episodes.map(ep => {
-        const cls = `${bandClass(ep)} ${visibleIds.has(ep.id) ? 'is-in-page' : ''}`;
-        return `<button type="button" class="${cls}" data-ep-id="${esc(ep.id)}" title="${esc(ep.id)} ${esc(ep.display_name)} · ${esc(scoreBadge(ep))}"></button>`;
-      }).join('');
-      stripHost.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => openById(btn.dataset.epId));
-      });
-    }
 
     const infoHost = $('trace-grid-info');
     if (infoHost) {
@@ -350,26 +338,6 @@
     const host = $('tv-speed');
     if (host) {
       host.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.x) === x));
-    }
-  }
-
-  function openById(epId) {
-    const idxInFiltered = filteredList.findIndex(e => e.id === epId);
-    if (idxInFiltered >= 0) {
-      pageIdx = Math.floor(idxInFiltered / PAGE_SIZE);
-      renderAll();
-      openEpisode(filteredList[idxInFiltered]);
-      return;
-    }
-    outcomeFilter = 'all';
-    dimFilter = 'all';
-    searchQuery = '';
-    if ($('trace-search')) $('trace-search').value = '';
-    const allIdx = TRACES[bench].episodes.findIndex(e => e.id === epId);
-    if (allIdx >= 0) {
-      pageIdx = Math.floor(allIdx / PAGE_SIZE);
-      renderAll();
-      openEpisode(TRACES[bench].episodes[allIdx]);
     }
   }
 
