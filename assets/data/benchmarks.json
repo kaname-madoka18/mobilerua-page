@@ -2072,253 +2072,48 @@
     },
     "cache_hit_pct": ">97%"
   },
-  "trajectories": [
-    {
-      "id": "T02",
-      "category": "clearing",
-      "category_en": "Precondition Clearing",
-      "category_zh": "前置清障",
-      "task_name": "putting_away_Halloween_decorations",
-      "title_en": "Precondition Clearing: Set Down Candle to Open Drawer",
-      "title_zh": "前置清障：暂放蜡烛、腾手拉开抽屉",
-      "q": 1.0,
-      "success": true,
-      "desc_en": "Holding candles in both grippers in front of a barely ajar drawer, the agent temporarily sets the left-hand candle onto the cabinet top, pulls the drawer open with its freed left arm, and places both candles inside sequentially.",
-      "desc_zh": "当双爪均握持蜡烛面对仅微开的抽屉时，智能体先将左手蜡烛暂放至柜台，腾出左臂拉出抽屉，再依次将两支蜡烛放入抽屉中。",
-      "steps": [
-        4048,
-        4069,
-        4128,
-        4319,
-        4368,
-        4537
-      ],
-      "frames": [
-        "assets/trajectories/t02_1.webp",
-        "assets/trajectories/t02_2.webp",
-        "assets/trajectories/t02_3.webp",
-        "assets/trajectories/t02_4.webp",
-        "assets/trajectories/t02_5.webp",
-        "assets/trajectories/t02_6.webp"
-      ]
-    },
-    {
-      "id": "T55",
-      "category": "clearing",
-      "category_en": "Precondition Clearing",
-      "category_zh": "前置清障",
-      "task_name": "re_shelving_library_books",
-      "title_en": "Obstruction Clearing: Push Blocking Chair Aside",
-      "title_zh": "路径清障：推开挡道座椅再取书",
-      "q": 1.0,
-      "success": true,
-      "desc_en": "When approaching a desk blocked by a chair, the policy pushes the chair aside with its right arm before navigating in to grasp the book.",
-      "desc_zh": "在靠近被座椅阻挡的书桌时，策略先调用右臂将座椅推开腾出通道，随后再前进靠近并抓取书本。",
-      "steps": [
-        2722,
-        2754,
-        2782,
-        2820,
-        2846,
-        2936
-      ],
-      "frames": [
-        "assets/trajectories/t55_1.webp",
-        "assets/trajectories/t55_2.webp",
-        "assets/trajectories/t55_3.webp",
-        "assets/trajectories/t55_4.webp",
-        "assets/trajectories/t55_5.webp",
-        "assets/trajectories/t55_6.webp"
-      ]
-    },
-    {
-      "id": "T15",
-      "category": "transport",
-      "category_en": "Cross-Room Transport",
-      "category_zh": "跨房间负载搬运",
-      "task_name": "bringing_in_wood",
-      "title_en": "Bimanual Doorway Traversal with Two Wooden Boards",
-      "title_zh": "双臂持两块木板穿门跨房间搬运",
-      "q": 1.0,
-      "success": true,
-      "desc_en": "Couples online SLAM navigation with bimanual load retention to carry two wooden boards simultaneously through an exterior doorway into the corridor.",
-      "desc_zh": "结合在线 SLAM 地图导航与双臂持物保持，同时携带两块长木板穿过门口进入室内走廊完成放置。",
-      "steps": [
-        4916,
-        5248,
-        5417,
-        5804,
-        6092,
-        6232
-      ],
-      "frames": [
-        "assets/trajectories/t15_1.webp",
-        "assets/trajectories/t15_2.webp",
-        "assets/trajectories/t15_3.webp",
-        "assets/trajectories/t15_4.webp",
-        "assets/trajectories/t15_5.webp",
-        "assets/trajectories/t15_6.webp"
-      ]
-    },
-    {
-      "id": "T16",
-      "category": "transport",
-      "category_en": "Cross-Room Transport",
-      "category_zh": "跨房间负载搬运",
-      "task_name": "moving_boxes_to_storage",
-      "title_en": "Hallway-to-Garage Storage Box Stacking",
-      "title_zh": "长走廊至车库搬运并堆叠储物箱",
-      "q": 1.0,
-      "success": true,
-      "desc_en": "Carries a storage box from the living room down the hallway and into the garage while avoiding obstacles to stack atop the first box.",
-      "desc_zh": "将第二个储物箱从客厅经长走廊稳步搬运至车库，避开沿途障碍并堆叠至第一个箱子上方。",
-      "steps": [
-        12176,
-        12423,
-        12656,
-        13213,
-        13492,
-        13775
-      ],
-      "frames": [
-        "assets/trajectories/t16_1.webp",
-        "assets/trajectories/t16_2.webp",
-        "assets/trajectories/t16_3.webp",
-        "assets/trajectories/t16_4.webp",
-        "assets/trajectories/t16_5.webp",
-        "assets/trajectories/t16_6.webp"
-      ]
-    },
-    {
-      "id": "T03",
-      "category": "door",
-      "category_en": "Articulated Door",
-      "category_zh": "铰接门接力交互",
-      "task_name": "cleaning_up_plates_and_food",
-      "title_en": "Articulated-Door Contact Switching: Pull, Push Inner Face, Switch Arm",
-      "title_zh": "铰接冰箱门接触切换：先拉缝、再推门内侧、换左手推开",
-      "q": 0.286,
-      "success": false,
-      "desc_en": "The right arm pulls the outer handle to crack the sealed refrigerator door open; once the hinge angle makes pulling kinematically unfavorable, it retracts to push the inner door face and switches to the left arm to swing it wide open.",
-      "desc_zh": "右臂先拉门把手拉开冰箱缝隙；当门角增大导致继续外拉运动学不利时，模型依据新画面收臂改推门内侧，并换左手将门完全推开（局部子目标展示，该长程回合 Q=0.286）。",
-      "steps": [
-        6432,
-        6457,
-        6574,
-        6610,
-        6772,
-        6812
-      ],
-      "frames": [
-        "assets/trajectories/t03_1.webp",
-        "assets/trajectories/t03_2.webp",
-        "assets/trajectories/t03_3.webp",
-        "assets/trajectories/t03_4.webp",
-        "assets/trajectories/t03_5.webp",
-        "assets/trajectories/t03_6.webp"
-      ]
-    },
-    {
-      "id": "T19",
-      "category": "bimanual",
-      "category_en": "Bimanual & Tool Use",
-      "category_zh": "双臂协同与工具",
-      "task_name": "outfit_a_basic_toolbox",
-      "title_en": "Asymmetric Bimanual Coordination: Hold Lid & Insert Pliers",
-      "title_zh": "异步双臂协同：右手扶盖、左手装入工具钳",
-      "q": 1.0,
-      "success": true,
-      "desc_en": "The right arm holds the unlatched toolbox lid open while the left arm inserts yellow-handled pliers into the compartment, releasing only after visual confirmation.",
-      "desc_zh": "右臂稳住未锁扣的工具箱盖，左臂将黄柄钳子精准放入箱内，并通过新一帧头部视角确认后再松爪撤回。",
-      "steps": [
-        7326,
-        7370,
-        7411,
-        7495,
-        7537,
-        7581
-      ],
-      "frames": [
-        "assets/trajectories/t19_1.webp",
-        "assets/trajectories/t19_2.webp",
-        "assets/trajectories/t19_3.webp",
-        "assets/trajectories/t19_4.webp",
-        "assets/trajectories/t19_5.webp",
-        "assets/trajectories/t19_6.webp"
-      ]
-    },
-    {
-      "id": "T62",
-      "category": "bimanual",
-      "category_en": "Bimanual & Tool Use",
-      "category_zh": "双臂协同与工具",
-      "task_name": "halve_an_egg",
-      "title_en": "Handheld Tool Control: Knife Alignment & Egg Slicing",
-      "title_zh": "手持工具操控：持刀对准并切开鸡蛋",
-      "q": 1.0,
-      "success": true,
-      "desc_en": "The right arm grasps a long knife, aligns the blade above an egg on the cutting board, and presses downward until the head view confirms the sliced yolk cross-section.",
-      "desc_zh": "右臂抓取长刀并将刀刃对准砧板上的鸡蛋，下压切割直至头部视觉确认蛋黄切面分离。",
-      "steps": [
-        6259,
-        6349,
-        6373,
-        6415,
-        6456,
-        6477
-      ],
-      "frames": [
-        "assets/trajectories/t62_1.webp",
-        "assets/trajectories/t62_2.webp",
-        "assets/trajectories/t62_3.webp",
-        "assets/trajectories/t62_4.webp",
-        "assets/trajectories/t62_5.webp",
-        "assets/trajectories/t62_6.webp"
-      ]
-    }
-  ],
   "demo_chapters": [
     {
       "time": 0.0,
       "end": 6.83,
-      "title_en": "43-Task Mosaic Intro",
-      "title_zh": "43 任务全景开场"
+      "title_en": "Introduction",
+      "title_zh": "Introduction"
     },
     {
       "time": 6.83,
       "end": 36.83,
-      "title_en": "Closed-Loop Control (T14)",
-      "title_zh": "闭环控制全流程 (T14)"
+      "title_en": "Closed-Loop Control",
+      "title_zh": "闭环控制全流程"
     },
     {
       "time": 36.83,
       "end": 52.1,
-      "title_en": "Cross-Room Transport (T15, T76)",
-      "title_zh": "跨房间搬运 (T15, T76)"
+      "title_en": "Cross-Room Transport",
+      "title_zh": "跨房间搬运"
     },
     {
       "time": 52.1,
       "end": 63.43,
-      "title_en": "Physical Intuition (T31, T30)",
-      "title_zh": "物理直觉操作 (T31, T30)"
+      "title_en": "Physical Intuition",
+      "title_zh": "物理直觉操作"
     },
     {
       "time": 63.43,
       "end": 81.53,
-      "title_en": "Bimanual Coordination (T19, T51, T83)",
-      "title_zh": "双臂协同 (T19, T51, T83)"
+      "title_en": "Bimanual Coordination",
+      "title_zh": "双臂协同"
     },
     {
       "time": 81.53,
       "end": 92.87,
-      "title_en": "Complex Planning (T02, T55)",
-      "title_zh": "长程规划 (T02, T55)"
+      "title_en": "Complex Planning",
+      "title_zh": "长程规划"
     },
     {
       "time": 92.87,
       "end": 122.3,
-      "title_en": "Household Tasks & Tools (T45–T84)",
-      "title_zh": "日常家务与工具 (T45–T84)"
+      "title_en": "Household Tasks & Tools",
+      "title_zh": "日常家务与工具"
     }
   ]
 }

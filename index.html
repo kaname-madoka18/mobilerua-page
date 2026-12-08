@@ -15,10 +15,11 @@
   <meta name="twitter:image" content="assets/figures/og-cover.jpg">
   <link rel="icon" href="assets/logo/mobilerua_icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo/mobilerua_icon_badge.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
-  <script defer src="assets/js/i18n.js?v=1"></script>
-  <script defer src="assets/js/app.js?v=1"></script>
-  <script defer src="assets/js/charts.js?v=1"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script defer src="assets/js/i18n.js?v=2"></script>
+  <script defer src="assets/js/app.js?v=2"></script>
+  <script defer src="assets/js/charts.js?v=2"></script>
+  <script defer src="assets/js/traces.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#paper">Skip to research</a>
@@ -63,9 +64,9 @@
     <div class="hero-footer">
       <div class="shell">
         <span class="hero-meta">
-          <span data-i18n="hero_meta_1">100 B1K Tasks · 0.5485 Q-score / 42.0% SR</span>
+          <span data-i18n="hero_meta_1">100 BEHAVIOR-1K Tasks · 0.5485 Q-score / 42.0% SR</span>
           <span class="meta-separator" aria-hidden="true">/</span>
-          <strong data-i18n="hero_meta_2">70.49 Avg. on RAB</strong>
+          <strong data-i18n="hero_meta_2">70.49 Avg. on RobotAgentBench</strong>
           <span class="meta-separator" aria-hidden="true">/</span>
           <span data-i18n="hero_meta_3">Zero-Shot Generalist RUA</span>
         </span>
@@ -87,7 +88,7 @@
         <a href="#overview" data-i18n="chap_abstract">Abstract</a>
         <a href="#demo" data-i18n="chap_demo">Demo</a>
         <a href="#method" data-i18n="chap_method">Method</a>
-        <a href="#trajectories" data-i18n="chap_trajectories">Trajectories</a>
+        <a href="#trajectories" data-i18n="chap_trajectories">Traces</a>
         <a href="#results" data-i18n="chap_results">Results</a>
         <a href="#resources" data-i18n="chap_resources">Resources</a>
         <a href="#citation" data-i18n="chap_citation">Citation</a>
@@ -110,7 +111,7 @@
         <div class="contributions">
           <article class="contribution">
             <h3 data-i18n="pillar1_title">Zero-shot generalist mobile manipulation.</h3>
-            <p data-i18n="pillar1_desc">A single general-purpose M-LLM closes the loop across cross-room search and bimanual manipulation on Galaxea R1 Pro v2 (B1K) and AgiBot G1 (RAB) without per-task fine-tuning or task-ID routing.</p>
+            <p data-i18n="pillar1_desc">A single general-purpose M-LLM closes the loop across cross-room search and bimanual manipulation on Galaxea R1 Pro v2 (BEHAVIOR-1K) and AgiBot G1 (RobotAgentBench) without per-task fine-tuning or task-ID routing.</p>
           </article>
           <article class="contribution">
             <h3 data-i18n="pillar2_title">Multi-scale spatial prompts &amp; two-tier primitives.</h3>
@@ -118,7 +119,7 @@
           </article>
           <article class="contribution">
             <h3 data-i18n="pillar3_title">Strong cross-benchmark gains &amp; open traces.</h3>
-            <p data-i18n="pillar3_desc">Reaches 0.5485 Q-score and 42.0% SR across 100 B1K tasks and 70.49 average across 37 RAB tasks, with complete trajectories and interaction logs released.</p>
+            <p data-i18n="pillar3_desc">Reaches 0.5485 Q-score and 42.0% SR across 100 BEHAVIOR-1K tasks and 70.49 average across 37 RobotAgentBench tasks, with complete trajectories and interaction logs released.</p>
           </article>
         </div>
       </div>
@@ -151,6 +152,28 @@
         <li><sup>4</sup><span data-i18n="affil_hkustgz">HKUST (GZ)</span></li>
       </ul>
       <p class="author-legend" data-i18n="author_legend">* Equal contribution &nbsp;&nbsp; † Corresponding author</p>
+      <div class="institution-logos" aria-label="Affiliated institutions">
+        <a class="institution-logo" href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer" title="Peking University">
+          <span class="institution-logo-canvas" style="--logo-ratio:3.553236">
+            <img src="assets/institutions/pku.webp" alt="Peking University" loading="lazy" decoding="async">
+          </span>
+        </a>
+        <a class="institution-logo" href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer" title="Tsinghua University">
+          <span class="institution-logo-canvas" style="--logo-ratio:3.184080">
+            <img src="assets/institutions/tsinghua.webp" alt="Tsinghua University" loading="lazy" decoding="async">
+          </span>
+        </a>
+        <a class="institution-logo" href="https://www.hku.hk/" target="_blank" rel="noopener noreferrer" title="The University of Hong Kong">
+          <span class="institution-logo-canvas" style="--logo-ratio:5.200000">
+            <img src="assets/institutions/hku.svg" alt="The University of Hong Kong" loading="lazy" decoding="async">
+          </span>
+        </a>
+        <a class="institution-logo" href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" title="The Hong Kong University of Science and Technology (Guangzhou)">
+          <span class="institution-logo-canvas" style="--logo-ratio:5.240741">
+            <img src="assets/institutions/hkust-gz.webp" alt="The Hong Kong University of Science and Technology (Guangzhou)" loading="lazy" decoding="async">
+          </span>
+        </a>
+      </div>
       <div class="resource-links">
         <span class="button button-muted" aria-disabled="true" data-i18n="btn_arxiv_soon">Paper (arXiv Coming Soon)</span>
         <a class="button button-primary" href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener" data-i18n="btn_github">Code (GitHub) ↗</a>
@@ -167,9 +190,9 @@
           <h2 data-i18n="news_title">News</h2>
         </div>
         <ul class="news-list">
-          <li><time datetime="2026-12">2026-12</time><div data-i18n="news_1">Project webpage preview prepared with interactive B1K &amp; RAB benchmark explorers and long-horizon trajectory viewers.</div></li>
-          <li><time datetime="2026-11">2026-11</time><div><a href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset" target="_blank" rel="noopener">MobileRUA-Dataset</a>: <span data-i18n="news_2">Evaluation trajectories, 500 B1K multi-view videos, and redistributable R1 Pro assets released on Hugging Face.</span></div></li>
-          <li><time datetime="2026-11">2026-11</time><div><a href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener">MobileRUA Codebase</a>: <span data-i18n="news_3">Core MobileRUA framework and unified B1K / RAB evaluation runners open-sourced on GitHub.</span></div></li>
+          <li><time datetime="2026-12">2026-12</time><div data-i18n="news_1">Project webpage preview prepared with interactive BEHAVIOR-1K &amp; RobotAgentBench benchmark explorers and full rollout trace viewers.</div></li>
+          <li><time datetime="2026-11">2026-11</time><div><a href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset" target="_blank" rel="noopener">MobileRUA-Dataset</a>: <span data-i18n="news_2">Evaluation trajectories, 500 BEHAVIOR-1K multi-view videos, and redistributable R1 Pro assets released on Hugging Face.</span></div></li>
+          <li><time datetime="2026-11">2026-11</time><div><a href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener">MobileRUA Codebase</a>: <span data-i18n="news_3">Core MobileRUA framework and unified BEHAVIOR-1K / RobotAgentBench evaluation runners open-sourced on GitHub.</span></div></li>
         </ul>
       </div>
     </section>
@@ -182,13 +205,13 @@
         </div>
         <div class="reading abstract">
           <p data-i18n="abs_p1">Completing everyday household tasks requires alternating between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context.</p>
-          <p data-i18n="abs_p2">We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, maintains an online SLAM-built TSDF map for navigation, and pairs goal-level and motion-level primitives to cut queries while preserving low-level motion control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K (B1K) tasks over RoboHarness V2 (0.4572, 26.00%), and reaches a 70.49 five-dimension average on 37 RobotAgentBench (RAB) tasks over Codex / Astra 6.2 (62.3).</p>
+          <p data-i18n="abs_p2">We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, maintains an online SLAM-built TSDF map for navigation, and pairs goal-level and motion-level primitives to cut queries while preserving low-level motion control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks over RoboHarness V2 (0.4572, 26.00%), and reaches a 70.49 five-dimension average on 37 RobotAgentBench tasks over Codex / Astra 6.2 (62.3).</p>
         </div>
         <figure class="figure">
           <button type="button" class="figure-trigger" aria-label="Enlarge overview teaser figure">
             <img src="assets/figures/hero.webp" width="2063" height="809" alt="MobileRUA zero-shot multi-task mobile manipulation and dual-benchmark performance" loading="lazy" decoding="async">
           </button>
-          <figcaption data-i18n="fig1_cap">Figure 1. Zero-shot multi-task mobile manipulation and dual-benchmark performance. (a) With one training-free policy, MobileRUA generalizes across everyday tasks on R1 Pro v2 (B1K) and AgiBot G1 (RAB). (b) MobileRUA reaches 0.5485 mean Q-score and 42.00% success rate on 100 B1K tasks, and attains a 70.49 five-dimension average on RAB (+8.2 over the top official generalist).</figcaption>
+          <figcaption data-i18n="fig1_cap">Figure 1. Zero-shot multi-task mobile manipulation and dual-benchmark performance. (a) With one training-free policy, MobileRUA generalizes across everyday tasks on R1 Pro v2 (BEHAVIOR-1K) and AgiBot G1 (RobotAgentBench). (b) MobileRUA reaches 0.5485 mean Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, and attains a 70.49 five-dimension average on RobotAgentBench (+8.2 over the top official generalist).</figcaption>
         </figure>
       </div>
     </section>
@@ -207,23 +230,6 @@
             <span data-i18n="demo_caption_label">MobileRUA Full Demonstration (1080p · 2m02s)</span>
             <a href="assets/videos/mobilerua_demo_1080p.mp4" target="_blank" rel="noopener" data-i18n="demo_open_raw">Open MP4 ↗</a>
           </div>
-        </div>
-
-        <div class="supp-videos">
-          <article class="supp-card">
-            <video class="inline-video" data-src="assets/videos/mobilerua_closed_loop_1080p.mp4" data-poster="assets/videos/closed-loop-poster.webp" controls playsinline preload="none" aria-label="Closed-Loop Control Deep Dive T14"></video>
-            <div class="supp-card-body">
-              <h3 data-i18n="supp1_title">Closed-Loop Control Deep Dive (T14: Carrying In Groceries)</h3>
-              <p data-i18n="supp1_desc">Step-by-step visualization of pixel-grounded grasp planning, 3D URDF pose preview, delta-EEF contact adjustment, and live 3D ORB-SLAM3 reconstruction with PiP navigation.</p>
-            </div>
-          </article>
-          <article class="supp-card">
-            <video class="inline-video" data-src="assets/videos/t03_pull_then_push.mp4" data-poster="assets/videos/t03-poster.webp" controls muted loop playsinline preload="none" aria-label="Articulated-Door Contact Switching T03"></video>
-            <div class="supp-card-body">
-              <h3 data-i18n="supp2_title">Articulated-Door Contact Switching (T03)</h3>
-              <p data-i18n="supp2_desc">Adaptive contact switching on a refrigerator door: pulling the outer handle to break the seal, retracting to push the inner door face, and switching to the left arm to swing open.</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -306,27 +312,51 @@
       </div>
     </section>
 
-    <section id="trajectories" class="section section-soft">
+    <section id="trajectories" class="section section-soft" data-trace-media-base="auto">
       <div class="shell">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="traj_eyebrow">Qualitative Analysis</span>
-          <h2 data-i18n="traj_title">Long-Horizon Trajectories</h2>
-          <p data-i18n="traj_sub">Seven uncropped head-camera rollouts under GPT-6.2-sol illustrating precondition clearing, cross-room loaded transport, articulated door switching, and bimanual tool use. Click any frame to inspect.</p>
+          <span class="eyebrow" data-i18n="traj_eyebrow">Rollout Explorer</span>
+          <h2 data-i18n="traj_title">BEHAVIOR-1K &amp; RobotAgentBench Traces</h2>
+          <p data-i18n="traj_sub">Browse all 100 BEHAVIOR-1K and 100 RobotAgentBench head-camera rollouts (200 kbps H.264), grouped 25 episodes per page. Hover any card for a timelapse preview or click to inspect the prompt, metrics, and speed-adjustable replay.</p>
         </div>
-        <div class="traj-toolbar">
-          <div class="pill-group" id="traj-filters" role="group" aria-label="Trajectory capabilities"></div>
-        </div>
-        <div class="traj-list" id="trajectory-cards"></div>
 
-        <details class="full-sheet-details">
-          <summary data-i18n="traj_sheet_summary">View full 7 × 6 composite trajectory sheet (Paper Figure 3)</summary>
-          <figure class="figure" style="margin-top:8px;">
-            <button type="button" class="figure-trigger" aria-label="Enlarge full 7x6 trajectory sheet">
-              <img src="assets/figures/trajectories.webp" width="1752" height="2046" alt="Seven long-horizon household manipulation trajectories (Paper Figure 3)" loading="lazy" decoding="async">
-            </button>
-            <figcaption data-i18n="traj_sheet_cap">Full 7 × 6 uncropped head-camera frame grid matching Paper Figure 3 (click to enlarge).</figcaption>
-          </figure>
-        </details>
+        <div class="trace-shell">
+          <aside class="trace-sidebar" aria-label="Trace filters and pagination">
+            <div class="trace-side-group">
+              <h3 data-i18n="trace_side_bench">Benchmark</h3>
+              <div class="trace-side-list" id="trace-bench-tabs"></div>
+            </div>
+            <div class="trace-side-group">
+              <h3 data-i18n="trace_side_page">Page Range</h3>
+              <div class="trace-side-list" id="trace-page-tabs"></div>
+            </div>
+            <div class="trace-side-group">
+              <h3 data-i18n="trace_side_outcome">Outcome</h3>
+              <div class="trace-side-pills" id="trace-outcome-filters"></div>
+            </div>
+            <div class="trace-side-group" id="trace-dim-wrap" hidden>
+              <h3 data-i18n="trace_side_dim">Dimension</h3>
+              <div class="trace-side-pills" id="trace-dim-filters"></div>
+            </div>
+          </aside>
+
+          <div class="trace-main">
+            <div class="trace-controls-row">
+              <input id="trace-search" class="trace-search" type="search" placeholder="Search task ID or name..." data-i18n-placeholder="ph_trace_search" aria-label="Search rollout traces">
+              <div class="trace-stats" id="trace-stats"></div>
+            </div>
+            <div class="trace-strip" id="trace-strip" aria-label="Score of all 100 episodes"></div>
+            <div class="trace-grid-head" id="trace-grid-info"></div>
+            <div class="trace-grid" id="trace-grid"></div>
+            <p class="trace-empty" id="trace-empty" hidden data-i18n="trace_empty_msg">No rollout matches the current filter.</p>
+            <div class="trace-pager" id="trace-pager"></div>
+
+            <details class="trace-setup-details">
+              <summary data-i18n="trace_setup_summary">View shared rollout setup &amp; head-camera stream specification</summary>
+              <dl class="trace-settings" id="trace-settings-dl"></dl>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -338,12 +368,12 @@
           <p data-i18n="res_sub">Systematic comparisons across RobotAgentBench (37 tasks / 100 initial states) and BEHAVIOR-1K (all 100 tasks), alongside controlled backbone scaling and component ablations.</p>
         </div>
 
-        <!-- Block 1: RAB -->
+        <!-- Block 1: RobotAgentBench -->
         <article class="results-block">
           <div class="results-block-head">
             <div>
-              <h3 data-i18n="rab_block_title">RobotAgentBench (RAB): Five-Dimension Comparison &amp; Leaderboard</h3>
-              <p data-i18n="rab_block_sub">Evaluated across Manipulation, Discovery, Reasoning, Recovery, and Robustness under the official RAB protocol. Click models below to toggle radar highlights.</p>
+              <h3 data-i18n="rab_block_title">RobotAgentBench: Five-Dimension Comparison &amp; Leaderboard</h3>
+              <p data-i18n="rab_block_sub">Evaluated across Manipulation, Discovery, Reasoning, Recovery, and Robustness under the official RobotAgentBench protocol. Click models below to toggle radar highlights.</p>
             </div>
           </div>
           <div class="radar-wrap">
@@ -401,7 +431,7 @@
           </div>
 
           <details class="collapsible-table">
-            <summary data-i18n="rab_paired_summary">Inspect per-task paired scores across all 37 RAB common initial states (GPT-6.1-sol vs. GPT-6.2-sol)</summary>
+            <summary data-i18n="rab_paired_summary">Inspect per-task paired scores across all 37 RobotAgentBench common initial states (GPT-6.1-sol vs. GPT-6.2-sol)</summary>
             <div class="table-scroll" tabindex="0">
               <table class="data-table">
                 <thead>
@@ -420,14 +450,14 @@
           </details>
         </article>
 
-        <!-- Block 2: B1K -->
+        <!-- Block 2: BEHAVIOR-1K -->
         <article class="results-block">
           <div class="results-block-head">
             <div>
-              <h3 data-i18n="b1k_block_title">BEHAVIOR-1K (B1K): 100-Task Benchmark &amp; Per-Task Explorer</h3>
+              <h3 data-i18n="b1k_block_title">BEHAVIOR-1K: 100-Task Benchmark &amp; Per-Task Explorer</h3>
               <p data-i18n="b1k_block_sub">Single shared generalist RUAs (100 tasks × 1 episode, instance 301) shown alongside Official Verified task-routed pipelines (evaluated on organizer-verified test splits).</p>
             </div>
-            <div class="pill-group" role="group" aria-label="B1K overview metric">
+            <div class="pill-group" role="group" aria-label="BEHAVIOR-1K overview metric">
               <button type="button" class="filter-pill" data-b1k-metric="q" aria-pressed="true" data-i18n="metric_mean_q">Mean Q-score</button>
               <button type="button" class="filter-pill" data-b1k-metric="sr" aria-pressed="false" data-i18n="metric_sr">Success Rate (%)</button>
             </div>
@@ -462,7 +492,7 @@
             </label>
           </div>
           <p class="explorer-status" id="b1k-status" role="status" aria-live="polite"></p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="B1K 100-task explorer">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="BEHAVIOR-1K 100-task explorer">
             <table class="data-table">
               <thead>
                 <tr>
@@ -489,7 +519,7 @@
             <div class="results-block-head">
               <div>
                 <h3 data-i18n="scale_block_title">Backbone Scaling (Fixed Interfaces)</h3>
-                <p data-i18n="scale_block_sub">Upgrading only the M-LLM backbone from GPT-6.1-sol to GPT-6.2-sol on B1K T00–T19 and 37 paired RAB initial states.</p>
+                <p data-i18n="scale_block_sub">Upgrading only the M-LLM backbone from GPT-6.1-sol to GPT-6.2-sol on BEHAVIOR-1K T00–T19 and 37 paired RobotAgentBench initial states.</p>
               </div>
             </div>
             <div id="scaling-bars"></div>
@@ -498,7 +528,7 @@
           <article class="results-block" style="margin-top:0;">
             <div class="results-block-head">
               <div>
-                <h3 data-i18n="abl_block_title">Component Ablations on B1K (T00–T19)</h3>
+                <h3 data-i18n="abl_block_title">Component Ablations on BEHAVIOR-1K (T00–T19)</h3>
                 <p data-i18n="abl_block_sub">Single-factor ablation under identical seeds and GPT-6.2-sol confirming each spatial prompt and primitive tier.</p>
               </div>
               <div class="pill-group" role="group" aria-label="Ablation metric">
@@ -534,12 +564,12 @@
         <article class="results-block">
           <div class="results-block-head">
             <div>
-              <h3 data-i18n="eff_block_title">Runtime Latency &amp; Token Consumption (37 Paired RAB Episodes)</h3>
+              <h3 data-i18n="eff_block_title">Runtime Latency &amp; Token Consumption (37 Paired RobotAgentBench Episodes)</h3>
               <p data-i18n="eff_block_sub">Stage-wise breakdown comparing GPT-6.1-sol and GPT-6.2-sol under &gt;97% prompt-cache hit rates.</p>
             </div>
           </div>
           <div class="efficiency-strip" id="efficiency-strip"></div>
-          <p class="small-note" data-i18n="eff_note">Stage-wise breakdown on RAB (GPT-6.1-sol vs. GPT-6.2-sol): Physics simulation &amp; rendering takes 16.08 vs. 16.52 min, while M-LLM inference takes 13.53 vs. 23.06 min and visual/geometric preprocessing takes 1.18 vs. 4.53 min. Over 97% of input tokens are served from prompt cache.</p>
+          <p class="small-note" data-i18n="eff_note">Stage-wise breakdown on RobotAgentBench (GPT-6.1-sol vs. GPT-6.2-sol): Physics simulation &amp; rendering takes 16.08 vs. 16.52 min, while M-LLM inference takes 13.53 vs. 23.06 min and visual/geometric preprocessing takes 1.18 vs. 4.53 min. Over 97% of input tokens are served from prompt cache.</p>
         </article>
       </div>
     </section>
@@ -556,8 +586,8 @@
             <p data-i18n="res_code_desc">Unified evaluation harness, spatial prompt generators, ORB-SLAM3 / TSDF mappers, and R1 Pro v2 &amp; AgiBot G1 primitive controllers under MIT License.</p>
             <div class="resource-actions">
               <a class="button button-primary" href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener" data-i18n="res_btn_repo">GitHub Repository ↗</a>
-              <a class="button button-outline" href="https://github.com/kaname-madoka18/MobileRUA/blob/main/docs/guides/b1k.md" target="_blank" rel="noopener" data-i18n="res_btn_b1k_guide">B1K Setup Guide ↗</a>
-              <a class="button button-outline" href="https://github.com/kaname-madoka18/MobileRUA/blob/main/docs/guides/rab.md" target="_blank" rel="noopener" data-i18n="res_btn_rab_guide">RAB Setup Guide ↗</a>
+              <a class="button button-outline" href="https://github.com/kaname-madoka18/MobileRUA/blob/main/docs/guides/b1k.md" target="_blank" rel="noopener" data-i18n="res_btn_b1k_guide">BEHAVIOR-1K Setup Guide ↗</a>
+              <a class="button button-outline" href="https://github.com/kaname-madoka18/MobileRUA/blob/main/docs/guides/rab.md" target="_blank" rel="noopener" data-i18n="res_btn_rab_guide">RobotAgentBench Setup Guide ↗</a>
             </div>
           </article>
           <article class="resource-block">
@@ -565,8 +595,8 @@
             <p data-i18n="res_data_desc">100 BEHAVIOR-1K episodes (500 multi-view MP4s + archives), 100 RobotAgentBench episodes, and redistributable R1 Pro assets.</p>
             <div class="resource-actions">
               <a class="button button-primary" href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset" target="_blank" rel="noopener" data-i18n="res_btn_hf_data">Hugging Face Dataset ↗</a>
-              <a class="button button-outline" href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main/behavior1k" target="_blank" rel="noopener" data-i18n="res_btn_b1k_meta">B1K Task Index ↗</a>
-              <a class="button button-outline" href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main/robotagentbench" target="_blank" rel="noopener" data-i18n="res_btn_rab_meta">RAB Task Index ↗</a>
+              <a class="button button-outline" href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main/behavior1k" target="_blank" rel="noopener" data-i18n="res_btn_b1k_meta">BEHAVIOR-1K Task Index ↗</a>
+              <a class="button button-outline" href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset/tree/main/robotagentbench" target="_blank" rel="noopener" data-i18n="res_btn_rab_meta">RobotAgentBench Task Index ↗</a>
             </div>
           </article>
         </div>
@@ -618,6 +648,45 @@
       <span class="dialog-title">MobileRUA · Full Demonstration (1080p)</span>
       <button type="button" class="dialog-close" aria-label="Close video">×</button>
       <video data-src="assets/videos/mobilerua_demo_1080p.mp4" data-poster="assets/videos/demo-poster.webp" controls playsinline preload="none" aria-label="MobileRUA full demonstration film"></video>
+    </div>
+  </dialog>
+
+  <dialog class="trace-dialog" id="trace-viewer" aria-labelledby="tv-title">
+    <div class="tv-head">
+      <div>
+        <p class="tv-id" id="tv-id"></p>
+        <h3 id="tv-title"></h3>
+      </div>
+      <div class="tv-nav">
+        <button type="button" id="tv-prev" aria-label="Previous episode">‹</button>
+        <button type="button" id="tv-next" aria-label="Next episode">›</button>
+        <button type="button" id="tv-close" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="tv-stage">
+      <video id="tv-video" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="tv-speed" id="tv-speed">
+      <span data-i18n="tv_speed_label">Speed</span>
+    </div>
+    <p class="tv-download">
+      <a id="tv-download" target="_blank" rel="noopener" data-i18n="tv_dl_label">Download full trajectory archive (Hugging Face) ↗</a>
+    </p>
+    <div class="tv-metrics" id="tv-metrics"></div>
+    <div class="tv-cols">
+      <section>
+        <div class="tv-label">
+          <span data-i18n="tv_prompt_label">Task Prompt</span>
+          <button type="button" class="tv-copy" id="tv-copy" data-i18n="tv_copy_label">Copy</button>
+        </div>
+        <pre id="tv-prompt"></pre>
+      </section>
+      <section>
+        <div class="tv-label">
+          <span data-i18n="tv_settings_label">Rollout Settings</span>
+        </div>
+        <dl class="trace-settings compact" id="tv-settings"></dl>
+      </section>
     </div>
   </dialog>
 

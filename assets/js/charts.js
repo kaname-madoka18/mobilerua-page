@@ -2,7 +2,6 @@
   'use strict';
 
   let DATA = null;
-  let activeTrajFilter = 'all';
   let activeRadarHighlight = 'MobileRUA / GPT-6.2-sol';
   let b1kOverviewMetric = 'q';
   let ablationMetric = 'q';
@@ -74,78 +73,7 @@
     }
   }
 
-  // 2. Trajectories Gallery
-  function renderTrajectoryFilters() {
-    const host = document.getElementById('traj-filters');
-    if (!host || !DATA) return;
-    const counts = { all: DATA.trajectories.length };
-    DATA.trajectories.forEach(t => {
-      counts[t.category] = (counts[t.category] || 0) + 1;
-    });
-    const defs = [
-      { key: 'all', en: `All (${counts.all})`, zh: `全部 (${counts.all})` },
-      { key: 'clearing', en: `Precondition Clearing (${counts.clearing || 0})`, zh: `前置清障 (${counts.clearing || 0})` },
-      { key: 'transport', en: `Cross-Room Transport (${counts.transport || 0})`, zh: `跨房间搬运 (${counts.transport || 0})` },
-      { key: 'door', en: `Articulated Door (${counts.door || 0})`, zh: `铰接门交互 (${counts.door || 0})` },
-      { key: 'bimanual', en: `Bimanual & Tool Use (${counts.bimanual || 0})`, zh: `双臂与工具 (${counts.bimanual || 0})` }
-    ];
-    host.innerHTML = defs.map(d =>
-      `<button type="button" class="filter-pill" data-traj-cat="${d.key}" aria-pressed="${activeTrajFilter === d.key}">${esc(isZh() ? d.zh : d.en)}</button>`
-    ).join('');
-    host.querySelectorAll('.filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeTrajFilter = btn.dataset.trajCat;
-        renderTrajectoryFilters();
-        renderTrajectoryCards();
-      });
-    });
-  }
-
-  function renderTrajectoryCards() {
-    const host = document.getElementById('trajectory-cards');
-    if (!host || !DATA) return;
-    const items = DATA.trajectories.filter(t => activeTrajFilter === 'all' || t.category === activeTrajFilter);
-    host.innerHTML = items.map(t => {
-      const title = isZh() ? t.title_zh : t.title_en;
-      const desc = isZh() ? t.desc_zh : t.desc_en;
-      const badgeText = t.success
-        ? (isZh() ? '完整成功' : 'Success')
-        : (isZh() ? '部分推进' : 'Partial');
-      const framesHtml = t.frames.map((src, i) => {
-        const step = t.steps[i];
-        const stepLabel = isZh() ? `步 ${step}` : `Step ${step}`;
-        const modalCap = `${t.id} (${t.task_name}) · ${stepLabel} — ${title}`;
-        return `<button type="button" class="film-frame" data-frame-src="${esc(src)}" data-frame-cap="${esc(modalCap)}" aria-label="${esc(modalCap)}">
-          <img src="${esc(src)}" alt="${esc(modalCap)}" width="540" height="540" loading="lazy" decoding="async">
-          <span class="film-step">${esc(stepLabel)}</span>
-        </button>`;
-      }).join('');
-      return `<article class="traj-card">
-        <div class="traj-card-head">
-          <div class="traj-title-wrap">
-            <span class="task-id-pill">${esc(t.id)}</span>
-            <h3>${esc(title)}</h3>
-          </div>
-          <div class="traj-score">
-            <span>Q = ${t.q.toFixed(3)}</span>
-            <span class="status-pill ${t.success ? 'is-ok' : 'is-partial'}">${esc(badgeText)}</span>
-          </div>
-        </div>
-        <p class="traj-desc">${esc(desc)}</p>
-        <div class="filmstrip">${framesHtml}</div>
-      </article>`;
-    }).join('');
-
-    host.querySelectorAll('.film-frame').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (window.openFigureDialog) {
-          window.openFigureDialog(btn.dataset.frameSrc, btn.dataset.frameCap, btn.dataset.frameCap);
-        }
-      });
-    });
-  }
-
-  // 3. RAB 5-Axis SVG Radar
+  // 2. RobotAgentBench 5-Axis SVG Radar
   function renderRabRadar() {
     const svg = document.getElementById('rab-radar');
     const legend = document.getElementById('rab-radar-legend');
@@ -406,10 +334,10 @@
 
     if (scaleHost) {
       const rows = [
-        { label: isZh() ? 'B1K (T00–T19) 平均 Q-score' : 'B1K (T00–T19) Mean Q-score', v61: 0.3931, v62: 0.6448, max: 1.0, fmt: v => v.toFixed(4) },
-        { label: isZh() ? 'B1K (T00–T19) 成功率 (%)' : 'B1K (T00–T19) Success Rate (%)', v61: 25.00, v62: 50.00, max: 100, fmt: v => `${v.toFixed(1)}%` },
+        { label: isZh() ? 'BEHAVIOR-1K (T00–T19) 平均 Q-score' : 'BEHAVIOR-1K (T00–T19) Mean Q-score', v61: 0.3931, v62: 0.6448, max: 1.0, fmt: v => v.toFixed(4) },
+        { label: isZh() ? 'BEHAVIOR-1K (T00–T19) 成功率 (%)' : 'BEHAVIOR-1K (T00–T19) Success Rate (%)', v61: 25.00, v62: 50.00, max: 100, fmt: v => `${v.toFixed(1)}%` },
         ...DATA.backbone_scaling.rab_paired_37.map(r => ({
-          label: `RAB ${r.metric}`,
+          label: `RobotAgentBench ${r.metric}`,
           v61: r.gpt61,
           v62: r.gpt62,
           max: 100,
@@ -516,8 +444,6 @@
 
   function renderAll() {
     renderDemoChapters();
-    renderTrajectoryFilters();
-    renderTrajectoryCards();
     renderRabRadar();
     renderRabLeaderboard();
     renderRabPaired37();
