@@ -40,7 +40,7 @@ jobs:
           du -sb _site
           test -f _site/index.html
           test -f _site/assets/figures/hero.webp
-          test -f _site/assets/videos/mobilerua_demo_1080p.mp4
+          test -f _site/assets/videos/mobilerua_demo_web.mp4
           test -f _site/traces/behavior1k/videos/t00.mp4
           test -f _site/traces/robotagentbench/videos/ep001.mp4
 
