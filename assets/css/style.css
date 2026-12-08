@@ -2401,7 +2401,7 @@ section[id] {
     height: 38px;
   }
   .trace-strip {
-    grid-template-columns: repeat(25, minmax(0, 1fr));
+    grid-template-columns: repeat(20, minmax(0, 1fr));
   }
   .trace-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

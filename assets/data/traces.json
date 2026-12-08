@@ -2034,7 +2034,7 @@
       "Robot": "AgiBot G1 (22-DOF action space, 20 Hz)",
       "Model": "gpt-6.2-sol (effort: medium)",
       "Coverage": "37 unique tasks across 5 dimensions (100 initial states)",
-      "Head-Cam Stream": "640×400 decision-step sequence (2 obs/s) · H.264 200 kbps",
+      "Head-Cam Stream": "640×400 decision-step keyframes (2 obs/s; non-continuous) · H.264 200 kbps",
       "Frames / Calls": "3676 observations · 3611 primitive calls"
     },
     "episodes": [

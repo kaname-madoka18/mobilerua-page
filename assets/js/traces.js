@@ -1,19 +1,21 @@
 (() => {
   'use strict';
 
-  const PAGE_SIZE = 25;
+  const PAGE_SIZE = 20;
   const SPEEDS = [1, 2, 4, 8, 16];
   const B1K_RANGES = [
-    { label: 'T00–T24', start: 0, end: 25 },
-    { label: 'T25–T49', start: 25, end: 50 },
-    { label: 'T50–T74', start: 50, end: 75 },
-    { label: 'T75–T99', start: 75, end: 100 },
+    { label: 'T00–T19', start: 0, end: 20 },
+    { label: 'T20–T39', start: 20, end: 40 },
+    { label: 'T40–T59', start: 40, end: 60 },
+    { label: 'T60–T79', start: 60, end: 80 },
+    { label: 'T80–T99', start: 80, end: 100 },
   ];
   const RAB_RANGES = [
-    { label: 'EP001–EP025', start: 0, end: 25 },
-    { label: 'EP026–EP050', start: 25, end: 50 },
-    { label: 'EP051–EP075', start: 50, end: 75 },
-    { label: 'EP076–EP100', start: 75, end: 100 },
+    { label: 'EP001–EP020', start: 0, end: 20 },
+    { label: 'EP021–EP040', start: 20, end: 40 },
+    { label: 'EP041–EP060', start: 40, end: 60 },
+    { label: 'EP061–EP080', start: 60, end: 80 },
+    { label: 'EP081–EP100', start: 80, end: 100 },
   ];
   const DIMENSIONS = ['all', 'Discovery', 'Manipulation', 'Reasoning', 'Recovery', 'Robustness'];
 
@@ -126,7 +128,7 @@
       if (isUnfiltered) {
         pageHost.innerHTML = ranges.map((r, idx) => `<button type="button" class="trace-tab" data-trace-page="${idx}" aria-pressed="${pageIdx === idx}">
           <span>${esc(r.label)}</span>
-          <span class="tab-count">25</span>
+          <span class="tab-count">${r.end - r.start}</span>
         </button>`).join('');
       } else {
         pageHost.innerHTML = Array.from({ length: totalPages }, (_, idx) => {
@@ -239,9 +241,11 @@
         infoHost.textContent = isZh() ? '无匹配回合' : '0 matching rollouts';
       } else {
         const end = start + visibleList.length;
+        const noteEn = isRab ? ' (decision-step keyframes)' : '';
+        const noteZh = isRab ? ' · 决策步观测帧序列' : '';
         infoHost.textContent = isZh()
-          ? `当前展示 ${data.label} 第 ${start + 1}–${end} 条（共筛选出 ${filteredList.length} / ${data.episodes.length} 条 · 悬停预览，点击查看详情）`
-          : `Showing ${data.label} ${start + 1}–${end} of ${filteredList.length} matching rollouts · Hover for 200 kbps timelapse, click to inspect`;
+          ? `当前展示 ${data.label}${noteZh} 第 ${start + 1}–${end} 条（共筛选出 ${filteredList.length} / ${data.episodes.length} 条 · 悬停预览，点击查看详情）`
+          : `Showing ${data.label}${noteEn} ${start + 1}–${end} of ${filteredList.length} matching rollouts · Hover for 200 kbps timelapse, click to inspect`;
       }
     }
 
@@ -276,9 +280,9 @@
       const prevDis = pageIdx <= 0 ? 'disabled' : '';
       const nextDis = pageIdx >= totalPages - 1 ? 'disabled' : '';
       pager.innerHTML = `
-        <button type="button" class="filter-pill" id="trace-prev-btn" ${prevDis}>${isZh() ? '← 上一页' : '← Previous 25'}</button>
+        <button type="button" class="filter-pill" id="trace-prev-btn" ${prevDis}>${isZh() ? '← 上一页' : '← Previous 20'}</button>
         <span class="trace-pager-info">${isZh() ? `第 ${pageIdx + 1} / ${totalPages} 页` : `Page ${pageIdx + 1} of ${totalPages}`}</span>
-        <button type="button" class="filter-pill" id="trace-next-btn" ${nextDis}>${isZh() ? '下一页 →' : 'Next 25 →'}</button>
+        <button type="button" class="filter-pill" id="trace-next-btn" ${nextDis}>${isZh() ? '下一页 →' : 'Next 20 →'}</button>
       `;
       const prevBtn = $('trace-prev-btn');
       const nextBtn = $('trace-next-btn');
