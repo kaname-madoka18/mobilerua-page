@@ -637,7 +637,7 @@ video {
 }
 
 .authors {
-  max-width: 960px;
+  max-width: 1080px;
   margin-inline: auto;
   font-size: 18px;
   line-height: 1.9;
@@ -701,9 +701,9 @@ video {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px 34px;
+  gap: 16px 28px;
   margin: 18px auto 24px;
-  max-width: 1020px;
+  max-width: 1080px;
 }
 
 .institution-logo {
