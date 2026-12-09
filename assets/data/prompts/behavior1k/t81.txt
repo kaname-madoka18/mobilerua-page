@@ -1,0 +1,68 @@
+回合：270aa634-cc23-43f9-990b-0a92973bccc6
+任务原文：Pack each wrapped hamburger into a paper bag, then put the paper bags into the storage box.
+
+任务详细操作说明：
+# 081 打包外送餐食
+
+官方任务 ID：`81`；任务名：`packing_meal_for_delivery`。
+
+## 场景与目标
+
+起始情况：厨房台面托盘上有3个已包装汉堡，台面上另有3个纸袋和1个储物箱。
+
+目标：每个纸袋装1个汉堡，将3个纸袋摆到储物箱顶部。
+
+## 详细操作命令
+
+1. 走到厨房台面前，区分纸袋1至3，确认袋口可装入汉堡。
+2. 从厨房台面的托盘上拿起包装汉堡1。
+3. 从厨房台面的托盘上拿起包装汉堡2。
+4. 把包装汉堡1放入纸袋1内部，松开并确认放稳。
+5. 把包装汉堡2放入纸袋2内部，松开并确认放稳。
+6. 从厨房台面的托盘上拿起包装汉堡3。
+7. 从厨房台面上拿起装着汉堡1的纸袋1。
+8. 把包装汉堡3放入纸袋3内部，松开并确认放稳。
+9. 把装着汉堡1的纸袋1放到同一个储物箱的顶部承托面上，松开并确认放稳。
+10. 从厨房台面上拿起装着汉堡2的纸袋2。
+11. 从厨房台面上拿起装着汉堡3的纸袋3。
+12. 把装着汉堡2的纸袋2放到同一个储物箱的顶部承托面上，松开并确认放稳。
+13. 把装着汉堡3的纸袋3放到同一个储物箱的顶部承托面上，松开并确认放稳。
+
+## 完成检查
+
+- 3个汉堡各在一个不同纸袋内。
+- 3个纸袋都由储物箱顶部承托（ontop storage_container）。
+
+## 原描述与正式定义的核对
+
+- 英文描述写纸袋放箱内；BDDL 要求纸袋 ontop storage_container。步骤按正式目标放到箱顶，明确区分放在上面与放在里面。
+
+## 原始任务描述
+
+> Pack each wrapped hamburger into a paper bag, then put the paper bags into the storage box.
+
+
+
+允许使用的 RUA skill（由 Codex 原生加载）：
+$behavior-baseline, $native-primitives, $open-doors-and-drawers, $pick-up-object, $place-object-in-container
+
+公开状态 JSON 文件字段定义（schema_version=1；此说明在当前会话首次输入时提供）：
+- 根对象：schema_version 为格式版本；session_id 为本回合；observation_id 绑定当前观测；step 为该状态的仿真步；state 为下面的公开状态对象。
+- state.step/task：状态仿真步／任务原文。距离和坐标使用米，关节角与底盘 yaw 使用弧度；名称带 _degrees 的诊断量使用度。
+- state.base_pose：[x,y,yaw]，地图系 footprint_center 位姿；base_pose_reference 标明该参考点。base_link_pose 为地图系 base_link 位姿；primitive_base_frame_reference 标明原语 base frame 的参考点，不能混用两个底盘参考点。
+- state.trunk：依次为 torso_joint1..4 的实测关节角，第四项为转腰。
+- state.torso_height_m：公开 FK 的 base 系胸部高度，米；state.torso_pitch_degrees：实测胸部俯仰，度，正仰头、负前俯。adjust_height 输入升降米数，adjust_pitch 输入俯仰增量度数。
+- state.left/right：joints 为对应 arm_joint1..8 的实测角；eef_pos/tcp_pos 为地图系 EEF/TCP 的 [x,y,z]；默认 TCP 在两指之间、从指根向指尖方向 1cm，等于 EEF - 0.01311m × EEF_z；shoulder_pos 为当前肩部第一关节中心；finger_pad_pos 为第一根手指的远端指腹，该点仅作公开几何参考；grasp_center_pos 为两根手指远端指腹的中点，便于对齐物体，不是默认 TCP；这三个几何点均由公开 URDF 和当前实测关节计算，使用地图米制坐标，不代表 IK 或抓取成功；tcp_pos 仍报告默认 TCP；approach 为地图系 EEF +z 单位向量；opening 为 0–1 的实测开度；width_m 为两指总开度；holding 只是接触估计，不能作为抓取成功证据。
+- state.roboharness：profile 为机器人协议；head_image_id 绑定当前头图；last_tool_result 为上一 RoboHarness 工具反馈，含 plan_id、选定手和错误；initialization 为初始化实际结果；tracked_points 为当前可见跟踪点的测量记忆；gripper_effort_n 为左右逐指保持力（牛顿）。规划后从此字段读取真实 plan_id，再调用 exec_plan_pose。
+- state.tracking_status/map_epoch：当前定位状态／地图坐标版本；旧 epoch 的目标不能直接复用。可选 coordinate_frame、coordinate_frame_reset、local_frame_valid、cross_map_registered 说明当前地图/局部坐标系、重置、局部有效性及跨图配准状态。
+- state.torso_status：最近躯干原语的 state/mode/failure 记录；失败只影响该请求，不阻止提交下一动作，下一动作从当前实测状态独立验收。torso_slam_gate 为 null 或 SLAM/地图门控对象：allowed 表示是否允许更新，reason 为原因，tilt_degrees/maximum_tilt_degrees 为实测倾角/上限（度），source 为倾角来源。可选 startup_home 记录初始化 Home 的进展和失败。
+- state.payload_status.left/right：contact_estimated 为接触估计；geometry 为持物几何来源/状态；collision_envelopes_enabled 表示持物碰撞包络开关；spheres/sources 为包络数量/来源；grasp_verified 不代替抬升核验；gripper_command_frozen 表示开度命令是否冻结；contact_stability 为接触稳定性诊断。
+- 可选 state.head_affordance：当前头图可达提示的 enabled/status/step/reason/pixels 及归档诊断。workspace表示固定当前底盘和躯干、对应手臂7关节的默认TCP位置可达提示，遵守左右身体侧限制；不保证指定朝向、避障或抓取，无色不证明不可达。current_torso_reach_bound 的 shoulders_base 为当前 base_link 系肩位，maximum_distance_m 为 left/right 默认 TCP 到肩部距离的米制上界；超过上界需先调整肩与目标的相对位置，界内仍不保证 IK、碰撞或路径可行。
+- 可选 image_layout：当前拼接图的 schema/size_wh/rows/panels；每个面板含 origin_xy、size_wh、source_size_wh、scale_xy。普通四宫格中原图局部像素 = (拼接图像素 - origin_xy) / scale_xy。
+按需读取示例：b1k_public.read_state({"observation_id":"当前编号","fields":["base_pose","trunk","left","right"]})。
+
+当前 observation_id：ff41235ffbe4ebefbf36a8a1f07426e384924b6a15738b0fcca58b3f2530bf73；仿真步：43
+当前公开状态 JSON 文件："/workspace/input/public_state.json"；SHA256：cc4e3bd8de0e569b182a286a95c70ccfb670b3395132bd044169b8c6fdb88fa1
+当前 BEV viewport：{"width":720,"height":720,"origin":[-32.0,-32.0],"resolution":0.05,"low_cell":[607,609],"span":61,"bounds":{"x_min":-1.6499999999999986,"x_max":1.4000000000000017,"y_min":-1.5499999999999972,"y_max":1.500000000000003},"metres_per_pixel":0.0042361111111111115,"axes":"+x right, +y up","pixel_coordinates":"continuous image edges; (0,0) is top-left"}
+上一步执行状态：null
+根据本次拼接图和反馈选择下一条原语。

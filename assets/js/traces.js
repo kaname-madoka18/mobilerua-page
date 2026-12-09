@@ -30,10 +30,47 @@
   let viewerIndex = -1;
   let viewerSpeed = 2;
   let stopActivePreview = () => {};
+  const promptTextCache = new Map();
+  let promptLoadSeq = 0;
 
   const $ = id => document.getElementById(id);
   const lang = () => (window.getMobileRUALang ? window.getMobileRUALang() : 'en');
   const isZh = () => lang() === 'zh';
+
+  function fetchTextCached(url) {
+    if (promptTextCache.has(url)) return promptTextCache.get(url);
+    const p = fetch(url)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      })
+      .catch(err => {
+        promptTextCache.delete(url);
+        throw err;
+      });
+    promptTextCache.set(url, p);
+    return p;
+  }
+
+  async function loadInitialPrompt(benchKey, ep) {
+    if (!ep.prompt_file) return ep.prompt || '';
+    const assets = (TRACES[benchKey] && TRACES[benchKey].prompt_assets) || {};
+    if (benchKey === 'behavior1k') {
+      const [policy, turn1] = await Promise.all([
+        assets.policy ? fetchTextCached(assets.policy) : Promise.resolve(''),
+        fetchTextCached(ep.prompt_file),
+      ]);
+      return `=== System / Policy Instructions ===\n${policy.trimEnd()}\n\n=== Initial Query (Turn 1) ===\n${turn1.trimEnd()}`;
+    }
+    const [instructions, skill, rawJson] = await Promise.all([
+      assets.instructions ? fetchTextCached(assets.instructions) : Promise.resolve(''),
+      assets.skill ? fetchTextCached(assets.skill) : Promise.resolve(''),
+      fetchTextCached(ep.prompt_file),
+    ]);
+    const payload = JSON.parse(rawJson);
+    const policyBlock = `${instructions.trimEnd()}\n\n本回合固定公开任务资料：\n任务原文：${payload.instruction ?? ''}\n完整公开 context：${payload.context ?? ''}\n通用技能全文：\n${skill.trimEnd()}`;
+    return `=== System / Policy Instructions ===\n${policyBlock}\n\n=== Initial Query (Turn 1) ===\n${(payload.turn1_prompt ?? '').trimEnd()}`;
+  }
 
   function esc(str) {
     return String(str ?? '')
@@ -428,7 +465,28 @@
     $('tv-metrics').innerHTML = metrics.map(([b, s]) =>
       `<div class="tv-metric"><b>${esc(b)}</b><span>${esc(s)}</span></div>`
     ).join('');
-    $('tv-prompt').textContent = ep.prompt;
+    const promptEl = $('tv-prompt');
+    const seq = ++promptLoadSeq;
+    const activeBench = bench;
+    if (promptEl) {
+      promptEl.textContent = isZh()
+        ? '正在加载完整初始查询 Prompt...'
+        : 'Loading complete initial query prompt...';
+      promptEl.scrollTop = 0;
+    }
+    loadInitialPrompt(activeBench, ep)
+      .then(fullPrompt => {
+        if (seq !== promptLoadSeq || !promptEl) return;
+        promptEl.textContent = fullPrompt;
+        promptEl.scrollTop = 0;
+      })
+      .catch(err => {
+        if (seq !== promptLoadSeq || !promptEl) return;
+        console.error('Failed to load initial query prompt:', err);
+        promptEl.textContent = isZh()
+          ? '加载完整初始查询 Prompt 失败。'
+          : 'Failed to load complete initial query prompt.';
+      });
     $('tv-settings').innerHTML = Object.entries(TRACES[bench].settings)
       .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
       .join('');
@@ -438,6 +496,7 @@
   }
 
   function closeViewer() {
+    promptLoadSeq++;
     const dlg = $('trace-viewer');
     const video = $('tv-video');
     if (video) {
@@ -505,7 +564,7 @@
     renderMain();
   }
 
-  fetch('assets/data/traces.json')
+  fetch('assets/data/traces.json?v=2')
     .then(res => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
