@@ -701,19 +701,19 @@ video {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px 28px;
+  gap: 16px 24px;
   margin: 18px auto 24px;
-  max-width: 1080px;
+  max-width: 1120px;
 }
 
 .institution-logo {
-  --logo-height: 40px;
+  --logo-height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 0 1 auto;
   max-width: 100%;
-  height: 46px;
+  height: 42px;
   opacity: 0.92;
   transition: opacity 0.16s, transform 0.16s;
 }
