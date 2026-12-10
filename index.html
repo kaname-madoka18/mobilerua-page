@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="assets/logo/mobilerua_icon_badge.png?v=2">
   <link rel="preload" as="image" href="assets/videos/hero-poster.webp?v=2" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css?v=9">
-  <script defer src="assets/js/i18n.js?v=7"></script>
+  <script defer src="assets/js/i18n.js?v=8"></script>
   <script defer src="assets/js/app.js?v=3"></script>
   <script defer src="assets/js/charts.js?v=2"></script>
   <script defer src="assets/js/traces.js?v=8"></script>
@@ -34,6 +34,8 @@
       </a>
       <div class="nav-links">
         <a href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset" target="_blank" rel="noopener" data-i18n="nav_dataset">Dataset ↗</a>
+        <span class="nav-separator" aria-hidden="true"></span>
+        <a href="https://arxiv.org/abs/2612.14377" target="_blank" rel="noopener" data-i18n="nav_paper">Paper ↗</a>
         <span class="nav-separator" aria-hidden="true"></span>
         <a href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener" data-i18n="nav_code">GitHub ↗</a>
         <div class="language-switch" role="group" aria-label="Language / 语言" data-no-translate>
@@ -57,8 +59,8 @@
           <span class="play-icon" aria-hidden="true"></span>
           <span data-i18n="btn_demo">Demo Video</span>
         </button>
-        <a class="button button-ghost" href="#paper">
-          <span data-i18n="btn_paper">Paper</span> <span aria-hidden="true">↓</span>
+        <a class="button button-ghost" href="https://arxiv.org/abs/2612.14377" target="_blank" rel="noopener">
+          <span data-i18n="btn_paper">Paper</span> <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -194,8 +196,8 @@
         </a>
       </div>
       <div class="resource-links">
-        <span class="button button-muted" aria-disabled="true" data-i18n="btn_arxiv_soon">Paper (arXiv Coming Soon)</span>
-        <a class="button button-primary" href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener" data-i18n="btn_github">Code (GitHub) ↗</a>
+        <a class="button button-primary" href="https://arxiv.org/abs/2612.14377" target="_blank" rel="noopener" data-i18n="btn_arxiv">Paper (arXiv) ↗</a>
+        <a class="button button-outline" href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener" data-i18n="btn_github">Code (GitHub) ↗</a>
         <a class="button button-outline" href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset" target="_blank" rel="noopener" data-i18n="btn_dataset">Dataset (Hugging Face) ↗</a>
         <a class="button button-outline" href="#demo" data-i18n="btn_watch_demo">Watch Demo ↓</a>
         <a class="button button-outline" href="#citation" data-i18n="btn_bibtex">BibTeX ↓</a>
@@ -209,6 +211,7 @@
           <h2 data-i18n="news_title">News</h2>
         </div>
         <ul class="news-list">
+          <li><time datetime="2026-12">2026-12</time><div><a href="https://arxiv.org/abs/2612.14377" target="_blank" rel="noopener">arXiv:2612.14377</a>: <span data-i18n="news_arxiv">The MobileRUA paper is now available on arXiv.</span></div></li>
           <li><time datetime="2026-12">2026-12</time><div data-i18n="news_1">Project webpage preview prepared with interactive BEHAVIOR-1K &amp; RobotAgentBench benchmark explorers and full rollout trace viewers.</div></li>
           <li><time datetime="2026-11">2026-11</time><div><a href="https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset" target="_blank" rel="noopener">MobileRUA-Dataset</a>: <span data-i18n="news_2">Evaluation trajectories, 500 BEHAVIOR-1K multi-view videos, and redistributable R1 Pro assets released on Hugging Face.</span></div></li>
           <li><time datetime="2026-11">2026-11</time><div><a href="https://github.com/kaname-madoka18/MobileRUA" target="_blank" rel="noopener">MobileRUA Codebase</a>: <span data-i18n="news_3">Core MobileRUA framework and unified BEHAVIOR-1K / RobotAgentBench evaluation runners open-sourced on GitHub.</span></div></li>
@@ -630,7 +633,7 @@
         <pre class="citation-code"><code id="citation-text">@article{song2026mobilerua,
   title={MobileRUA: An Agent Framework for Household Mobile Manipulation},
   author={Song, Zetian and Wang, Yijin and Yu, Qize and Chen, Yue and He, Minghua and Song, Wenxuan and Chen, Hongming and Qin, Yan and Fan, Lianrui and Tang, Haocheng and Niu, Lihui and Huang, Shiyu and Li, Haoang and Luo, Ping and Zhang, Jiaqi and Ma, Siwei and Gao, Wen},
-  journal={Working Draft},
+  journal={arXiv preprint arXiv:2612.14377},
   year={2026}
 }</code></pre>
         <p class="copy-status" role="status" aria-live="polite"></p>

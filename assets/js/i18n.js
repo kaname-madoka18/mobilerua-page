@@ -4,6 +4,7 @@
   const TRANSLATIONS = {
     en: {
       nav_dataset: 'Dataset ↗',
+      nav_paper: 'Paper ↗',
       nav_code: 'GitHub ↗',
       hero_subtitle: 'MobileRUA: An Agent Framework for Household Mobile Manipulation',
       btn_demo: 'Demo Video',
@@ -32,13 +33,14 @@
       affil_cas: 'Chinese Academy of Sciences',
       affil_sysu: 'Sun Yat-sen University',
       author_legend: '* Equal contribution   † Corresponding author',
-      btn_arxiv_soon: 'Paper (arXiv Coming Soon)',
+      btn_arxiv: 'Paper (arXiv) ↗',
       btn_github: 'Code (GitHub) ↗',
       btn_dataset: 'Dataset (Hugging Face) ↗',
       btn_watch_demo: 'Watch Demo ↓',
       btn_bibtex: 'BibTeX ↓',
       news_eyebrow: 'Updates',
       news_title: 'News',
+      news_arxiv: 'The MobileRUA paper is now available on arXiv.',
       news_1: 'Project webpage preview prepared with interactive BEHAVIOR-1K & RobotAgentBench benchmark explorers and full rollout trace viewers.',
       news_2: 'Evaluation trajectories, 500 BEHAVIOR-1K multi-view videos, and redistributable R1 Pro assets released on Hugging Face.',
       news_3: 'Core MobileRUA framework and unified BEHAVIOR-1K / RobotAgentBench evaluation runners open-sourced on GitHub.',
@@ -158,10 +160,11 @@
     },
     zh: {
       nav_dataset: '数据集 ↗',
+      nav_paper: '论文 ↗',
       nav_code: 'GitHub ↗',
       hero_subtitle: 'MobileRUA：面向家庭长程移动操作的具身智能体框架',
       btn_demo: '演示视频',
-      btn_paper: '论文概览',
+      btn_paper: '论文',
       hero_meta_1: '100 项 BEHAVIOR-1K 任务 · Q-score 0.5485 / 42.0% 成功率',
       hero_meta_2: 'RobotAgentBench 五维均分 70.49',
       hero_meta_3: '零样本通用 RUA 框架',
@@ -186,13 +189,14 @@
       affil_cas: '中国科学院',
       affil_sysu: '中山大学',
       author_legend: '* 同等贡献   † 通讯作者',
-      btn_arxiv_soon: '论文（arXiv 即将发布）',
+      btn_arxiv: '论文 (arXiv) ↗',
       btn_github: '代码仓库 (GitHub) ↗',
       btn_dataset: '轨迹数据集 (Hugging Face) ↗',
       btn_watch_demo: '观看演示 ↓',
       btn_bibtex: '引用 BibTeX ↓',
       news_eyebrow: '项目动态',
       news_title: '最新进展',
+      news_arxiv: 'MobileRUA 论文现已发布于 arXiv。',
       news_1: '上线 MobileRUA 项目主页预览版，集成 BEHAVIOR-1K 与 RobotAgentBench 交互式榜单及全量轨迹浏览器。',
       news_2: '在 Hugging Face 开源评估轨迹、500 路 BEHAVIOR-1K 多视角视频流与可再分发 R1 Pro 资产包。',
       news_3: '在 GitHub 开源 MobileRUA 核心框架与 BEHAVIOR-1K / RobotAgentBench 统一评测入口。',
@@ -314,16 +318,18 @@
 
   let currentLang = 'en';
   try {
-    if (localStorage.getItem('mobilerua-lang') === 'zh') currentLang = 'zh';
+    localStorage.removeItem('mobilerua-lang');
+  } catch {}
+  try {
+    if (new URLSearchParams(window.location.search).get('lang') === 'zh') {
+      currentLang = 'zh';
+    }
   } catch {}
 
   function applyLanguage(lang) {
     currentLang = lang === 'zh' ? 'zh' : 'en';
     const dict = TRANSLATIONS[currentLang];
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
-    try {
-      localStorage.setItem('mobilerua-lang', currentLang);
-    } catch {}
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
